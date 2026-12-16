@@ -18,7 +18,7 @@ credentials** that only the ISP can supply. Work top to bottom; tick each box.
       (`isp-observability-vault-<isp_name>`) **and** in the password manager.
 - [ ] Firewall ranges set in the site's `vars.yml` (`firewall_noc_cidrs`,
       `firewall_engineer_cidrs`, `firewall_ssh_cidrs`). The playbook installs
-      Docker, enables it at boot, and enforces Grafana (3000) only from NOC
+      Docker, enables it at boot, and enforces Grafana (80/443) only from NOC
       workstations, 9090/9093 only from engineers. (9100/9115/9116/9436 are
       bound to `127.0.0.1` in `docker-compose.yml`, so they are already
       closed to the network.)

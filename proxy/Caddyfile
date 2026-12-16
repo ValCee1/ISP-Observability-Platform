@@ -1,0 +1,21 @@
+# HTTPS front door for Grafana (ports 80 and 443). IP-only install: there is
+# no public name to get a Let's Encrypt certificate for, so Caddy signs the
+# server's IP with its own local CA (`tls internal`). Browsers warn once
+# unless the CA is installed on the NOC PCs - docs/ANSIBLE.md "Grafana URL".
+# GRAFANA_HOST (the server's IP or name) comes from the compose .env.
+{
+	auto_https disable_redirects
+	# Browsers send no SNI when you type an IP, so serve this certificate then.
+	default_sni {$GRAFANA_HOST}
+	admin off
+}
+
+http:// {
+	redir https://{$GRAFANA_HOST}{uri} permanent
+}
+
+https://{$GRAFANA_HOST} {
+	tls internal
+	encode zstd gzip
+	reverse_proxy grafana:3000
+}

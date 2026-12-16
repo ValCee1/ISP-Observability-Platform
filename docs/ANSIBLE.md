@@ -300,7 +300,7 @@ the checks with "Preview needs a server that has been deployed once".)
 
 ### 5. Check it
 
-- `http://<server-ip>:3000`: log in as `admin` with the vault password; the
+- `https://<server-ip>/` (port 80 redirects; Grafana is no longer on :3000): the browser warns once about the server's own certificate - accept it, or install Caddy's local root CA (`docker compose cp proxy:/data/caddy/pki/authorities/local/root.crt .`) on the NOC PCs. Log in as `admin` with the vault password; the
   NOC Overview and Server Health dashboards show data.
 - `http://<server-ip>:9090/targets`: every target UP. The deploy summary
   also lists the down ones: wrong IP, SNMP user, or a device firewall.
@@ -462,7 +462,7 @@ The playbook therefore:
 
 - enables `ufw` (deny incoming, allow SSH from `firewall_ssh_cidrs`), and
 - installs `isp-obs-firewall.service`, which loads the `DOCKER-USER` chain:
-  Grafana (3000) from `firewall_noc_cidrs` + `firewall_engineer_cidrs`,
+  Grafana (80/443) from `firewall_noc_cidrs` + `firewall_engineer_cidrs`,
   Prometheus (9090) and Alertmanager (9093) from `firewall_engineer_cidrs`
   only, everything else to those ports dropped. It re-applies whenever
   Docker starts.

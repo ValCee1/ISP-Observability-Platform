@@ -103,7 +103,7 @@ flowchart TB
 | routeros-exporter | built from `routeros_exporter/` (`v0.1`) | 9436 | `routeros_exporter/config.yml` | `routeros_exporter_data` (generated topology file) |
 | node-exporter | `prom/node-exporter:v1.9.1` | 9100 | host `/` mounted read-only at `/host` | — |
 | whatsapp-bridge | built from `whatsapp_bridge/` | 8080 (internal) | env from `.env` | `whatsapp_bridge_data` (message counters) |
-| grafana | `grafana/grafana:13.2.0` | 3000 | `grafana/provisioning/`, `grafana/dashboards/` | `grafana_data` |
+| grafana | `grafana/grafana:13.2.0` | 3000 (127.0.0.1 only) | `grafana/provisioning/`, `grafana/dashboards/` | `grafana_data` |
 | alertmanager | `prom/alertmanager:v0.33.1` | 9093 | `alertmanager/alertmanager.yml` | `alertmanager_data` |
 
 Secrets are mounted as files under `/run/secrets/<name>` (never env vars):
