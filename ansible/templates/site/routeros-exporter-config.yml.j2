@@ -21,4 +21,7 @@ routers:
     site: {{ (r.get('site') or p.get('site') or pop) | string | to_json }}
     pop: {{ pop | string | to_json }}
     role: "core-router"
+{% if r.get('collect_ppp') is not none %}
+    collect_ppp: {{ 'true' if r.collect_ppp else 'false' }}
+{% endif %}
 {% endfor %}

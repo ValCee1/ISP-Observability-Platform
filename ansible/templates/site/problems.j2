@@ -77,6 +77,9 @@ pops.{{ pop }}: must be a mapping (site, router, upstream_links), got {{ p | to_
 {%- if r.get('api_port') is not none and r.get('api_port') | string is not match('^[0-9]+$') -%}
 pops.{{ pop }}.router.api_port: must be a port number, got {{ r.get('api_port') | to_json }}
 {% endif -%}
+{%- if r.get('collect_ppp') is not none and r.get('collect_ppp') is not boolean -%}
+pops.{{ pop }}.router.collect_ppp: must be true or false, got {{ r.get('collect_ppp') | to_json }}
+{% endif -%}
 {%- endif -%}
 {%- endif -%}
 {%- set up = p.get('upstream_links', []) -%}

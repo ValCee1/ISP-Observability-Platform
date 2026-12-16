@@ -71,7 +71,8 @@ pops:                              # one entry per POP
   YABA:
     site: Yaba
     router: {name: pop-yaba, ip: 10.50.2.1, wan_ifname: sfp1, auth: mikrotik_v3,
-             api_port: 8729, api_tls: true}      # optional; default 8728, no TLS
+             api_port: 8729, api_tls: true,      # optional; default 8728, no TLS
+             collect_ppp: false}               # optional; false = no PPPoE session polling (default true)
     upstream_links: [IKEJA-YABA]   # ptp_links ids feeding this POP
   LEKKI:
     site: Lekki
