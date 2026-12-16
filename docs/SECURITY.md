@@ -51,13 +51,14 @@ frequency-migration features, which needed write access, were removed.
    need a route to and from the POP router before the server can reach them
    (see [GO-LIVE.md](GO-LIVE.md)).
 2. **Firewall the published ports.** `docker-compose.yml` publishes
-   3000 (Grafana), 9090 (Prometheus) and 9093 (Alertmanager) on all
-   interfaces. Allow only the NOC/management workstations to reach 3000
+   80/443 (the HTTPS proxy in front of Grafana), 9090 (Prometheus) and 9093
+   (Alertmanager) on all interfaces; Grafana's own 3000 is bound to
+   `127.0.0.1`. Allow only the NOC/management workstations to reach 80/443
    (and 9090/9093 if needed). The exporter ports (9100/9115/9116/9436) are
    bound to `127.0.0.1` only - Prometheus reaches them over the internal
    Docker network, so they are not reachable from the LAN at all. Docker bypasses simple `ufw` rules for published ports; put
    the restriction in the `DOCKER-USER` iptables chain, or bind a port to a
-   specific address (`"10.0.0.5:3000:3000"`) in the compose file. The
+   specific address (`"10.0.0.5:9090:9090"`) in the compose file. The
    Ansible deploy does the `DOCKER-USER` part for you from the CIDR lists in
    the vault, plus `ufw` deny-by-default for the host itself
    ([ANSIBLE.md](ANSIBLE.md#firewall)).
@@ -102,7 +103,7 @@ frequency-migration features, which needed write access, were removed.
 - [ ] From a customer-side address, ping/SNMP to a device's management IP
       and to the server's ports **fail**.
 - [ ] From an unauthorised host on the management network, ports 9090,
-      9093, 9100, 9116, 9115, 9436 are **closed**; 3000 only from the NOC.
+      9093, 9100, 9116, 9115, 9436 are **closed**; 80/443 (HTTPS proxy to Grafana) only from the NOC.
 - [ ] `snmpwalk` from another host with the community is refused.
 - [ ] The RouterOS user is in group `read`; a write attempt with it fails.
 - [ ] `git status` shows no secrets; `secrets/` folder is `700`, files `644`.

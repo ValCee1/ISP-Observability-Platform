@@ -54,13 +54,13 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Grafana http://<server>:3000 (user `admin`), Prometheus :9090, Alertmanager :9093.
+Grafana https://<server>/ (port 80 redirects; user `admin`), Prometheus :9090, Alertmanager :9093.
 
 **Start on boot:** every service has `restart: unless-stopped` and Docker
 itself is enabled at boot (`sudo systemctl enable docker`), so the stack
 returns after a reboot with no extra unit file.
 
-**Firewall:** 3000/9090/9093 are published on all interfaces. On a server
+**Firewall:** 80/443/9090/9093 are published on all interfaces. On a server
 restrict them to your management network, or bind them to `127.0.0.1` in
 `docker-compose.yml` and put a reverse proxy in front. The exporter ports
 (9100/9115/9116/9436) are already bound to `127.0.0.1`.

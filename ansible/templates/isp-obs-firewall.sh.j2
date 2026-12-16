@@ -28,11 +28,14 @@ drop() { # drop <port>  (everyone not allowed above; IPv6 is never allowed)
   done
 }
 
-# Grafana: NOC + engineers
+# Grafana through the proxy (80 redirects to 443): NOC + engineers.
+# Grafana's own 3000 is bound to 127.0.0.1, so it needs no rule.
+{% for port in [80, 443] %}
 {% for cidr in (firewall_noc_cidrs + firewall_engineer_cidrs) | unique %}
-allow 3000 {{ cidr }}
+allow {{ port }} {{ cidr }}
 {% endfor %}
-drop 3000
+drop {{ port }}
+{% endfor %}
 # Prometheus, Alertmanager: engineers only
 {% for port in [9090, 9093] %}
 {% for cidr in firewall_engineer_cidrs %}

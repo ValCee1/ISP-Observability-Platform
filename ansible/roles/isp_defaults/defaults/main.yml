@@ -25,7 +25,7 @@ whatsapp_monthly_cap: 100
 # playbook refuses to run with ssh/engineer ranges empty rather than guess.
 firewall_ssh_cidrs: []        # who may SSH to the server
 firewall_engineer_cidrs: []   # Grafana + Prometheus (9090) + Alertmanager (9093)
-firewall_noc_cidrs: []        # Grafana (3000) only
+firewall_noc_cidrs: []        # Grafana (80/443) only
 
 # --- Network inventory (site vars.yml) - shapes: docs/ANSIBLE.md ----------
 pops: {}                 # POP name -> {site, router: {...} | null, upstream_links}
@@ -47,6 +47,10 @@ routeros_exporter_options:
   topology_interval_seconds: 900
   topology_output_path: /var/lib/routeros-exporter/topology.generated.yml
   log_lookback: 200
+
+# Address users type for Grafana (https://<grafana_host>/): the TLS certificate
+# is issued for it. Default: the server's address in hosts.ini.
+grafana_host: "{{ ansible_host | default(inventory_hostname) }}"
 
 # Lab deploys only: accept CHANGE-ME / PUT-...-HERE placeholder secrets.
 allow_placeholder_secrets: false

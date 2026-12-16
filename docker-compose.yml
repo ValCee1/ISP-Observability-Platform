@@ -61,6 +61,9 @@ services:
       # version, and never auto-update it (same rule as every image here).
       - GF_PLUGINS_PREINSTALL_SYNC=prometheus@13.2.3
       - GF_PLUGINS_PREINSTALL_AUTO_UPDATE=false
+      # Users reach Grafana through the proxy below (https://<GRAFANA_HOST>/);
+      # Grafana builds its redirects and alert links from this URL.
+      - GF_SERVER_ROOT_URL=https://${GRAFANA_HOST:-localhost}/
     secrets:
       - grafana_admin_password
     volumes:
@@ -68,9 +71,29 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports:
-      - "3000:3000"
+      - "127.0.0.1:3000:3000"   # localhost only (deploy health check); users go through the proxy
     depends_on:
       - prometheus
+    networks:
+      - monitoring
+
+  # HTTPS front door: users open https://<server-ip>/ instead of :3000.
+  # Port 80 redirects to 443. IP-only installs use Caddy's own local CA
+  # (a one-time browser warning); config in proxy/Caddyfile.
+  proxy:
+    image: caddy:2.10
+    container_name: proxy
+    restart: unless-stopped
+    environment:
+      - GRAFANA_HOST=${GRAFANA_HOST:-localhost}
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy_data:/data          # the local CA and issued certificates
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - grafana
     networks:
       - monitoring
 
@@ -224,6 +247,7 @@ secrets:
 volumes:
   prometheus_data:
   grafana_data:
+  proxy_data:               # Caddy local CA + certificates
   alertmanager_data:
   routeros_exporter_data:   # generated topology file
   whatsapp_bridge_data:     # WhatsApp daily/monthly message counters

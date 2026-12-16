@@ -86,7 +86,7 @@ For a local/dev run (it scrapes the example targets until you edit them):
    docker compose up -d
    ```
 
-- Grafana: http://localhost:3000 (user: `admin`, password from the secret file above)
+- Grafana: https://localhost/ (accept the local-certificate warning; user: `admin`, password from the secret file above)
 - Prometheus: http://localhost:9090
 - Alertmanager: http://localhost:9093
 - SNMP exporter: http://localhost:9116/metrics

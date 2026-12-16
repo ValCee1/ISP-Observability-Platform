@@ -30,6 +30,18 @@
         - http://127.0.0.1:9093/-/ready
         - http://127.0.0.1:3000/api/health
 
+    - name: Grafana answers through the HTTPS proxy
+      ansible.builtin.uri:
+        url: https://127.0.0.1/api/health
+        validate_certs: false
+        headers:
+          Host: "{{ grafana_host }}"
+      register: proxy_health
+      until: proxy_health.status == 200
+      retries: 20
+      delay: 3
+      changed_when: false
+
     - name: Prometheus loaded its config
       ansible.builtin.uri:
         url: http://127.0.0.1:9090/api/v1/query?query=prometheus_config_last_reload_successful
