@@ -25,3 +25,6 @@ inventories/*
 !inventories/example/
 ansible/inventory.ini
 ansible/secrets.yml
+
+# Claude Code local state (docs-builder is stale; settings/worktrees are per-machine)
+.claude/
