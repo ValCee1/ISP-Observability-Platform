@@ -137,6 +137,7 @@ modules:
   link_interface_health:
     walk:
       - 1.3.6.1.2.1.1 # system (adds sysUpTime)
+      - 1.3.6.1.2.1.25.1.1 # hrSystemUptime (host uptime)
       - 1.3.6.1.2.1.2 # ifTable
       - 1.3.6.1.2.1.31.1.1 # ifXTable
       - 1.3.6.1.2.1.2.2.1.14 # ifInErrors
@@ -149,6 +150,16 @@ modules:
         oid: 1.3.6.1.2.1.1.3
         type: gauge
         help: Time since the radio's SNMP agent started, hundredths of a second (divide by 100)
+
+      # The host's real uptime (HOST-RESOURCES-MIB hrSystemUptime), hundredths
+      # of a second. sysUpTime above is the SNMP agent's age on some firmware
+      # (an AirFiber showed ~7 minutes while hrSystemUptime said 20 days), so
+      # the Endpoint Snapshot prefers this and falls back to sysUpTime for
+      # radios that do not expose it.
+      - name: link_host_uptime_seconds
+        oid: 1.3.6.1.2.1.25.1.1
+        type: gauge
+        help: Time since the radio last restarted (hrSystemUptime), hundredths of a second (divide by 100)
 
       # The name configured on the radio itself (sysName), e.g.
       # "OFT_POP6 TO POP2_RADIO1". Display only - link_name stays the key,

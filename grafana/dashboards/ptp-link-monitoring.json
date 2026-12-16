@@ -763,7 +763,7 @@
                     "format": "table"
                 },
                 {
-                    "expr": "max by (link_id, link_name, endpoint) (link_uptime_seconds{link_id=\"$link_id\"}) / 100",
+                    "expr": "(max by (link_id, link_name, endpoint) (link_host_uptime_seconds{link_id=\"$link_id\"}) or max by (link_id, link_name, endpoint) (link_uptime_seconds{link_id=\"$link_id\"})) / 100",
                     "refId": "Uptime",
                     "instant": true,
                     "format": "table"
