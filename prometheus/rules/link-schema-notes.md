@@ -12,6 +12,7 @@
 | link_tx_bps / link_rx_bps | Interface health | the radio's air side, from octet counters: 5XHD air counters, airMAX ath0 (ifDescr), SAF WAN; busiest interface otherwise (see link-normalization.yml) |
 | link_ideal_signal_dbm / link_signal_below_ideal_db | Radio health | airFiber 5XHD afLTUStaIdealRxPower0 (.10.1.4.1.7): the signal the link should get at its distance; SignalBelowIdeal fires above 10 dB short |
 | link_uptime_seconds | Device | sysUpTime - hundredths of a second despite the name; divide by 100 |
+| link_host_uptime_seconds | Device | hrSystemUptime (real host uptime) - hundredths of a second; the dashboard prefers it over link_uptime_seconds (sysUpTime = SNMP agent age on some firmware) |
 | link_device_name -> link_device_info{device_name} | Device | sysName, the name configured on the radio; display only, link_name stays the key |
 | link_signal_dbm | Radio health | ubntWlStatSignal (1.3.6.1.4.1.41112.1.4.5.1.5) |
 | link_noise_dbm | Radio health | ubntWlStatNoiseFloor (.1.4.5.1.8) |
